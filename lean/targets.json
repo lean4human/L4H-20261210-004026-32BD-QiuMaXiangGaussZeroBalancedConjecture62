@@ -24,6 +24,30 @@
           "value": "两条等价关系精确刻画了严格 Turán 型不等式 (1.6) 和 (1.7) 在整个自变量开区间上成立的参数范围，并涵盖临界值 $b=\\sqrt{a(a+1)}$ 与 $a=3/7$。"
         }
       },
+      "review": {
+        "boundary_cases": "Equality on either threshold is included by the non-strict real comparison on the right of each equivalence. Strict inequalities on the left continue to apply to every interior argument. Zero and one are excluded from the argument domain, and zero or one are excluded from parameter domains as specified.",
+        "correspondence": {
+          "conclusion": "The conjunction preserves strict derivative negativity and strict quotient comparison under the respective universal argument quantifiers, with both directions of the equivalences and weak thresholds b ≤ sqrt(a(a+1)) and 3/7 ≤ a.",
+          "correspondence": "The frozen README reproduces the accepted English statement and assumptions, and both accepted language versions contain the same mathematical formulas. The frozen Lean target defines the same real Gauss function, quotient and strict comparison and expresses the two equivalences with Set.Ioo and real arithmetic.",
+          "definitions": "The Gauss function has the series and rising factorial convention of equation (1.2), page 1. The quot and ineq17 definitions preserve all lower and upper parameter shifts from equations (1.6) and (1.7).",
+          "hypotheses": "The first classification fixes arbitrary positive real a and b. The second fixes arbitrary a in (0,1). Both quantify over the entire argument interval (0,1). Positivity supplies admissible lower parameters and nonzero denominator values.",
+          "reviewer": "site-review-368Z58CP0mOhGPN9yGRUnU_i9iQz5xDXdNeBgvTnrjU",
+          "scope": "The target covers Conjecture 6.2 and its equivalent classification questions in Open Problem 6.1(1) and (2). The separate sharp r-independent lower bounds requested in Open Problem 6.1(3) concern Λ and Λ₂ and remain distinct statements.",
+          "source_statement": "ArXiv:2408.15723v1, section 6, page 22, Conjecture 6.2 gives both sharp equivalences for the inequalities in equations (1.6) and (1.7), page 2, and answers Open Problem 6.1(1) and (2)."
+        },
+        "dependencies": "The frozen target uses three Mathlib imports for the ordinary hypergeometric function, derivatives and real powers. Its defined predicate and function use ordinary operations on real numbers. Every conjectured statement occurs explicitly in wishpool_target_prop.",
+        "domains": "All parameters of the target are real. Under a,b>0 or 0<a<1, each hypergeometric occurrence has positive lower parameters and the argument belongs to (0,1), a subset of the disk in which equation (1.2) converges.",
+        "evidence": {
+          "audit_sha256": "783cd4560e0a790cad4e0870f38dd526c190a6b4f89d455de2256b8e546deb9f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c45fe5feea60a22e202d246d76fbb4ecccb0f97d934dbc2b8e488831c3da5450"
+        },
+        "nonvacuity": "Both parameter domains and the argument interval are inhabited, and the positive Gauss series denominators have constant term one. The derivative in the first classification varies b locally in the positive real domain, where the parameter series defines a smooth function.",
+        "preparer": "site-publication-734c2579c3eb3becc2211ec15e3a9b4aa2e4b0b7",
+        "reviewer": "site-review-368Z58CP0mOhGPN9yGRUnU_i9iQz5xDXdNeBgvTnrjU",
+        "source_sha256": "ee67a12eef90bf65c7bca118a82be74403026fd28c4402dfd2cbc33f3a97b350",
+        "target_digest": "46480285dfde81546b06b8ed137d7db2866bb36524318bf2367674a87d9056d3"
+      },
       "source": {
         "authors": [
           "Song-Liang Qiu",
@@ -36,7 +60,7 @@
         "revision": "734c2579c3eb3becc2211ec15e3a9b4aa2e4b0b7",
         "sha256": "ee67a12eef90bf65c7bca118a82be74403026fd28c4402dfd2cbc33f3a97b350"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "46480285dfde81546b06b8ed137d7db2866bb36524318bf2367674a87d9056d3"
     }
   }
