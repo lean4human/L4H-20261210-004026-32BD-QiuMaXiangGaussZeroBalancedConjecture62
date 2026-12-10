@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the real Gauss hypergeometric function on $0<r<1$, given by the convergent series\n\n$$\nF(a,b;c;r)=\\sum_{n=0}^{\\infty}\\frac{(a)_n(b)_n}{(c)_n\\,n!}r^n,\n\\qquad\n(t)_n=\\prod_{j=0}^{n-1}(t+j),\\quad (t)_0=1.\n$$\n\nAll the lower parameters in the displayed quotients are positive under the respective hypotheses. The denominator functions are zero-balanced: $c$ equals the sum of the two upper parameters. In the derivative, $a$ and $r$ are fixed and $a+b$ and $a+b+1$ vary with $b$.",
+      "id": "gauss-definition",
+      "lean_fragment": "noncomputable def QiuMaXiangGaussZeroBalanced.gauss (a b c x : ℝ) : ℝ :=\n  ordinaryHypergeometric (𝔸 := ℝ) a b c x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every fixed pair of real parameters $a>0$ and $b>0$,\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{\\partial}{\\partial b}\n\\left[\\frac{F(a+1,b+1;a+b+1;r)}{F(a,b;a+b;r)}\\right]<0\n\\right)\n\\iff b\\le\\sqrt{a(a+1)}.\n$$",
+      "id": "shifted-quotient",
+      "lean_fragment": "noncomputable def QiuMaXiangGaussZeroBalanced.quot (a b x : ℝ) : ℝ :=\n  QiuMaXiangGaussZeroBalanced.gauss (a + 1) (b + 1) (a + b + 1) x /\n    QiuMaXiangGaussZeroBalanced.gauss a b (a + b) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every fixed pair of real parameters $a>0$ and $b>0$,\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{\\partial}{\\partial b}\n\\left[\\frac{F(a+1,b+1;a+b+1;r)}{F(a,b;a+b;r)}\\right]<0\n\\right)\n\\iff b\\le\\sqrt{a(a+1)}.\n$$",
+      "id": "derivative-classification",
+      "lean_fragment": "  (∀ a b : ℝ, 0 < a → 0 < b →\n    ((∀ x ∈ Set.Ioo (0 : ℝ) 1, deriv (fun β => QiuMaXiangGaussZeroBalanced.quot a β x) b < 0) ↔\n      b ≤ Real.sqrt (a * (a + 1)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every real parameter $a$ with $0<a<1$,\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{F(a+1,2-a;2;r)}{F(a,1-a;1;r)}\n>\n\\frac{F(a+1,5/2-a;5/2;r)}{F(a,3/2-a;3/2;r)}\n\\right)\n\\iff a\\ge\\frac37.\n$$",
+      "id": "comparison-definition",
+      "lean_fragment": "def QiuMaXiangGaussZeroBalanced.ineq17 (a r : ℝ) : Prop :=\n  QiuMaXiangGaussZeroBalanced.gauss (a + 1) (2 - a) 2 r /\n      QiuMaXiangGaussZeroBalanced.gauss a (1 - a) 1 r >\n    QiuMaXiangGaussZeroBalanced.gauss (a + 1) (5 / 2 - a) (5 / 2) r /\n      QiuMaXiangGaussZeroBalanced.gauss a (3 / 2 - a) (3 / 2) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every real parameter $a$ with $0<a<1$,\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{F(a+1,2-a;2;r)}{F(a,1-a;1;r)}\n>\n\\frac{F(a+1,5/2-a;5/2;r)}{F(a,3/2-a;3/2;r)}\n\\right)\n\\iff a\\ge\\frac37.\n$$",
+      "id": "comparison-classification",
+      "lean_fragment": "  (∀ a : ℝ, 0 < a → a < 1 →\n    ((∀ r ∈ Set.Ioo (0 : ℝ) 1, QiuMaXiangGaussZeroBalanced.ineq17 a r) ↔ 3 / 7 ≤ a))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-734c2579c3eb3becc2211ec15e3a9b4aa2e4b0b7",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition captures both necessary-and-sufficient conditions from Conjecture 6.2 as a conjunction. The shifted Gauss quotients use the canonical real hypergeometric function, and the two weak parameter thresholds include their equality cases.",
+      "credit": "Song-Liang Qiu, Xiao-Yan Ma and Xue-Yan Xiang posed the two equivalences in arXiv:2408.15723v1 on 28 August 2024, section 6, page 22. Their Theorem 1.3 and equations (3.6) and (3.11) provide the necessary conditions. A separate TrureTuring result is recorded at fixed revision b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "The two classifications identify the sharp positive parameter range for the strict Gauss hypergeometric derivative inequality and the sharp threshold for the associated strict quotient comparison over the whole open real argument interval. They refine Baricz’s unrestricted conjecture after its refutation in the 2024 paper.",
+      "statement": "Let $F(a,b;c;r)={}_2F_1(a,b;c;r)$ be the Gauss hypergeometric function. Prove the following two sharp parameter classifications.\n\n1. For every fixed pair of real parameters $a>0$ and $b>0$,\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{\\partial}{\\partial b}\n\\left[\\frac{F(a+1,b+1;a+b+1;r)}{F(a,b;a+b;r)}\\right]<0\n\\right)\n\\iff b\\le\\sqrt{a(a+1)}.\n$$\n\n2. For every real parameter $a$ with $0<a<1$,\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{F(a+1,2-a;2;r)}{F(a,1-a;1;r)}\n>\n\\frac{F(a+1,5/2-a;5/2;r)}{F(a,3/2-a;3/2;r)}\n\\right)\n\\iff a\\ge\\frac37.\n$$",
+      "title": "Qiu–Ma–Xiang Conjecture 6.2 on sharp thresholds for the zero-balanced Gauss hypergeometric quotient"
+    },
+    "zh": {
+      "contribution": "形式化命题以合取保留猜想 6.2 的两个充要条件，采用实值 Gauss 超几何函数定义移位参数商，并将两个临界参数的等号情形纳入结论。",
+      "credit": "Song-Liang Qiu、Xiao-Yan Ma 和 Xue-Yan Xiang 在 2024 年 8 月 28 日的 arXiv:2408.15723v1 第 6 节第 22 页提出该猜想。原论文定理 1.3 及式 (3.6)、(3.11) 给出必要条件。另有 TrureTuring 固定提交 b253d330cf4d798996da941c53ba792e34f46e40 登记的形式化解答。",
+      "motivation": "两条刻画分别确定零平衡 Gauss 超几何函数商的参数导数严格为负的精确参数区域，以及相关严格商不等式在整个实自变量开区间成立的精确阈值。这是原论文在否证 Baricz 的无条件猜想之后提出的细化问题。",
+      "statement": "设 $F(a,b;c;r)={}_2F_1(a,b;c;r)$ 为 Gauss 超几何函数。证明以下两条精确的参数刻画。\n\n1. 对任意固定的实参数 $a>0$ 和 $b>0$，有\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{\\partial}{\\partial b}\n\\left[\\frac{F(a+1,b+1;a+b+1;r)}{F(a,b;a+b;r)}\\right]<0\n\\right)\n\\iff b\\le\\sqrt{a(a+1)}.\n$$\n\n2. 对任意满足 $0<a<1$ 的实参数 $a$，有\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{F(a+1,2-a;2;r)}{F(a,1-a;1;r)}\n>\n\\frac{F(a+1,5/2-a;5/2;r)}{F(a,3/2-a;3/2;r)}\n\\right)\n\\iff a\\ge\\frac37.\n$$",
+      "title": "Qiu–Ma–Xiang 猜想 6.2：零平衡 Gauss 超几何函数商的精确参数阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-004026-32BD-QiuMaXiangGaussZeroBalancedConjecture62",
+  "review_scope": {
+    "boundary_cases": "Equality on either threshold is included by the non-strict real comparison on the right of each equivalence. Strict inequalities on the left continue to apply to every interior argument. Zero and one are excluded from the argument domain, and zero or one are excluded from parameter domains as specified.",
+    "correspondence": {
+      "conclusion": "The conjunction preserves strict derivative negativity and strict quotient comparison under the respective universal argument quantifiers, with both directions of the equivalences and weak thresholds b ≤ sqrt(a(a+1)) and 3/7 ≤ a.",
+      "correspondence": "The frozen README reproduces the accepted English statement and assumptions, and both accepted language versions contain the same mathematical formulas. The frozen Lean target defines the same real Gauss function, quotient and strict comparison and expresses the two equivalences with Set.Ioo and real arithmetic.",
+      "definitions": "The Gauss function has the series and rising factorial convention of equation (1.2), page 1. The quot and ineq17 definitions preserve all lower and upper parameter shifts from equations (1.6) and (1.7).",
+      "hypotheses": "The first classification fixes arbitrary positive real a and b. The second fixes arbitrary a in (0,1). Both quantify over the entire argument interval (0,1). Positivity supplies admissible lower parameters and nonzero denominator values.",
+      "reviewer": "site-review-368Z58CP0mOhGPN9yGRUnU_i9iQz5xDXdNeBgvTnrjU",
+      "scope": "The target covers Conjecture 6.2 and its equivalent classification questions in Open Problem 6.1(1) and (2). The separate sharp r-independent lower bounds requested in Open Problem 6.1(3) concern Λ and Λ₂ and remain distinct statements.",
+      "source_statement": "ArXiv:2408.15723v1, section 6, page 22, Conjecture 6.2 gives both sharp equivalences for the inequalities in equations (1.6) and (1.7), page 2, and answers Open Problem 6.1(1) and (2)."
+    },
+    "dependencies": "The frozen target uses three Mathlib imports for the ordinary hypergeometric function, derivatives and real powers. Its defined predicate and function use ordinary operations on real numbers. Every conjectured statement occurs explicitly in wishpool_target_prop.",
+    "domains": "All parameters of the target are real. Under a,b>0 or 0<a<1, each hypergeometric occurrence has positive lower parameters and the argument belongs to (0,1), a subset of the disk in which equation (1.2) converges.",
+    "nonvacuity": "Both parameter domains and the argument interval are inhabited, and the positive Gauss series denominators have constant term one. The derivative in the first classification varies b locally in the positive real domain, where the parameter series defines a smooth function.",
+    "preparer": "site-publication-734c2579c3eb3becc2211ec15e3a9b4aa2e4b0b7",
+    "reviewer": "site-review-368Z58CP0mOhGPN9yGRUnU_i9iQz5xDXdNeBgvTnrjU",
+    "source_sha256": "ee67a12eef90bf65c7bca118a82be74403026fd28c4402dfd2cbc33f3a97b350",
+    "target_digest": "46480285dfde81546b06b8ed137d7db2866bb36524318bf2367674a87d9056d3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Song-Liang Qiu",
+      "Xiao-Yan Ma",
+      "Xue-Yan Xiang"
+    ],
+    "locator": "§6, p. 22, Conjecture 6.2, both clauses, also answering Open Problem 6.1(1)–(2). The inequalities (1.6) and (1.7) are on p. 2 and F is defined in (1.2) on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Qiu, Ma and Xiang refute the unrestricted Baricz conjecture (Conjecture 1.1, originally Baricz’s Conjecture A) in their paper. Parts (1) and (2) of Theorem 1.3, with the proof in §3, equations (3.6) and (3.11), establish the necessity of the two thresholds. The respective sufficiency statements, including equality at the thresholds, are posed together in Conjecture 6.2.",
+    "revision": "734c2579c3eb3becc2211ec15e3a9b4aa2e4b0b7",
+    "sha256": "ee67a12eef90bf65c7bca118a82be74403026fd28c4402dfd2cbc33f3a97b350"
+  },
+  "source_digest": "ee67a12eef90bf65c7bca118a82be74403026fd28c4402dfd2cbc33f3a97b350",
+  "sources": {
+    "README.md": {
+      "sha256": "ee67a12eef90bf65c7bca118a82be74403026fd28c4402dfd2cbc33f3a97b350"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\n/-- The real Gauss hypergeometric function in (1.2). -/\nnoncomputable def QiuMaXiangGaussZeroBalanced.gauss (a b c x : ℝ) : ℝ :=\n  ordinaryHypergeometric (𝔸 := ℝ) a b c x\n\n/-- The shifted quotient differentiated in (1.6). -/\nnoncomputable def QiuMaXiangGaussZeroBalanced.quot (a b x : ℝ) : ℝ :=\n  QiuMaXiangGaussZeroBalanced.gauss (a + 1) (b + 1) (a + b + 1) x /\n    QiuMaXiangGaussZeroBalanced.gauss a b (a + b) x\n\n/-- The strict comparison appearing in (1.7). -/\ndef QiuMaXiangGaussZeroBalanced.ineq17 (a r : ℝ) : Prop :=\n  QiuMaXiangGaussZeroBalanced.gauss (a + 1) (2 - a) 2 r /\n      QiuMaXiangGaussZeroBalanced.gauss a (1 - a) 1 r >\n    QiuMaXiangGaussZeroBalanced.gauss (a + 1) (5 / 2 - a) (5 / 2) r /\n      QiuMaXiangGaussZeroBalanced.gauss a (3 / 2 - a) (3 / 2) r\n\n/-- Both classifications of Conjecture 6.2. -/\ndef wishpool_target_prop : Prop :=\n  (∀ a b : ℝ, 0 < a → 0 < b →\n    ((∀ x ∈ Set.Ioo (0 : ℝ) 1, deriv (fun β => QiuMaXiangGaussZeroBalanced.quot a β x) b < 0) ↔\n      b ≤ Real.sqrt (a * (a + 1)))) ∧\n  (∀ a : ℝ, 0 < a → a < 1 →\n    ((∀ r ∈ Set.Ioo (0 : ℝ) 1, QiuMaXiangGaussZeroBalanced.ineq17 a r) ↔ 3 / 7 ≤ a))\n",
+    "state": "preparing",
+    "target_digest": "46480285dfde81546b06b8ed137d7db2866bb36524318bf2367674a87d9056d3"
+  },
+  "target_id": "proposition"
+}

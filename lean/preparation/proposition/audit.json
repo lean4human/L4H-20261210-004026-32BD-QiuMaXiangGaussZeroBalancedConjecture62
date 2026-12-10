@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The n=0 coefficient is one by the empty Pochhammer product. The domain 0<r<1 keeps evaluation within the convergence disk and avoids the endpoint r=1.",
+      "clause": "gauss-definition",
+      "conclusion": "This definition supplies the actual Gauss functions in both quotients, including the zero-balanced denominators where c equals the sum of the two upper parameters.",
+      "definitions": "Equation (1.2) gives the series with rising Pochhammer symbols, n! and r^n. The Lean gauss definition uses ordinaryHypergeometric over ℝ with the same ordered upper and lower parameters.",
+      "dependencies": "The target imports Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric and uses its canonical real function. The definitions do not posit the conjectured parameter inequalities.",
+      "hypotheses": "In all occurrences the lower parameter is positive: a+b, a+b+1, 1, 2, 3/2 or 5/2. Thus the excluded nonpositive integers in the paper do not enter the series.",
+      "nonvacuity": "For admissible upper and lower parameters every series coefficient is positive and the constant coefficient is one, so the denominator series is positive and the quotient is defined.",
+      "quantifiers": "The manuscript defines the real specialization of F(a,b;c;r) used by both universally quantified classifications for admissible real parameters and 0<r<1.",
+      "scope_and_credit": "This is the real parameter specialization of the Gaussian hypergeometric function defined by Qiu, Ma and Xiang in arXiv:2408.15723v1, section 1, equation (1.2), page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a,b>0 the quotient can be evaluated in a neighborhood of b within positive parameters. The strict derivative assertion is tested only at interior arguments r, excluding r=0 and r=1.",
+      "clause": "shifted-quotient",
+      "conclusion": "The Lean function quot a b x is the entire bracketed function differentiated in (1.6), with the lower parameters changing when b changes and with the order of the quotient preserved.",
+      "definitions": "The numerator has upper parameters a+1 and b+1 with lower parameter a+b+1. The denominator has upper parameters a,b and lower parameter a+b. Both share the argument x.",
+      "dependencies": "The quotient is defined solely from the preceding real gauss definition and Mathlib division. Its derivative is taken by the first conjunct using Mathlib deriv.",
+      "hypotheses": "Positivity of a and b implies positivity of all upper and lower arguments in the quotient. The stated range of r places both series within their convergence domain.",
+      "nonvacuity": "The denominator is a positive series on the admitted interval, so Lean real division represents the ordinary quotient. Changing b in a sufficiently small neighborhood preserves admissibility.",
+      "quantifiers": "The clause concerns the quotient for fixed positive real a and b at arbitrary real r in the open interval; the b variable is the argument of the derivative.",
+      "scope_and_credit": "The bracket in the frozen first classification is exactly equation (1.6) on page 2 of Qiu, Ma and Xiang. The first threshold statement is their Conjecture 6.2 on page 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold b=sqrt(a(a+1)) is included by ≤ and the derivative remains strict there. Both endpoints of the argument interval and b=0 are excluded, exactly as in the source.",
+      "clause": "derivative-classification",
+      "conclusion": "The first conjunct states the two directions between strict negativity of the derivative for every argument in the open interval and b ≤ Real.sqrt (a * (a + 1)), with the radical and multiplication grouped correctly.",
+      "definitions": "The derivative deriv (fun β => QiuMaXiangGaussZeroBalanced.quot a β x) b varies the full second parameter with a and x fixed, representing the partial derivative written in (1.6).",
+      "dependencies": "The first conjunct uses the defined shifted quotient, Mathlib deriv and Real.sqrt. The source formula varies both lower parameters with b, and the lambda explicitly effects that variation.",
+      "hypotheses": "The antecedents 0<a and 0<b match the positive real parameter domain of Open Problem 6.1(1), equation (1.6) and the first equivalence in Conjecture 6.2.",
+      "nonvacuity": "For instance a=b=1 and x=1/2 lie in the admissible domains. The positive denominator and smooth parameter series for b>0 and 0<x<1 give the ordinary derivative mathematical meaning.",
+      "quantifiers": "The outer universal binders fix each pair a,b of real numbers with 0<a and 0<b. The inner universal binder ranges over every x in Set.Ioo 0 1 before the equivalence is formed.",
+      "scope_and_credit": "Qiu, Ma and Xiang pose this complete equivalence in section 6, Conjecture 6.2, to answer Open Problem 6.1(1). Theorem 1.3(1) and equation (3.6) already establish the necessary restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantities 1-a and 3/2-a stay positive under 0<a<1. At r=0 both ratios equal one, consistent with exclusion of the endpoint from the strict comparison.",
+      "clause": "comparison-definition",
+      "conclusion": "ineq17 a r expresses the strict greater-than comparison in equation (1.7), preserving both quotient orders, all parameter shifts and the shared argument.",
+      "definitions": "The left ratio uses F(a+1,2-a;2;r) over F(a,1-a;1;r). The right ratio uses F(a+1,5/2-a;5/2;r) over F(a,3/2-a;3/2;r), with real numeric divisions.",
+      "dependencies": "The predicate depends only on the real gauss definition and the standard real arithmetic and strict ordering. The numeral expressions 5/2 and 3/2 have real type here.",
+      "hypotheses": "For 0<a<1 all upper parameters and the four fixed lower parameters are positive, making the defining series and ratios admissible throughout the open argument interval.",
+      "nonvacuity": "For a=1/2 and r=1/2 all the series denominators are positive and the ratio predicate is well-defined. This illustrates that the admitted interval contains actual instances.",
+      "quantifiers": "The comparison is a predicate of real a and r, evaluated under 0<a<1 and 0<r<1 by the outer and inner universal binders of the second conjunct.",
+      "scope_and_credit": "Equation (1.7) on page 2 was singled out in the unrestricted Baricz conjecture restated as Conjecture 1.1; the present parameter classification belongs to Qiu, Ma and Xiang, Conjecture 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary a=3/7 remains admissible and the comparison is strict for interior r at that parameter. The values a=0, a=1, r=0 and r=1 are excluded as prescribed.",
+      "clause": "comparison-classification",
+      "conclusion": "The proposition gives both implications between the strict comparison for every r in (0,1) and 3 / 7 ≤ a. Combined with a<1 this is the closed-left, open-right interval [3/7,1).",
+      "definitions": "The predicate QiuMaXiangGaussZeroBalanced.ineq17 a r expands to the two strict shifted Gauss quotients of equation (1.7), using exactly the assumptions and arguments of the manuscript.",
+      "dependencies": "The second conjunct relies on ineq17 and real ordering, and is joined by conjunction to the first classification. The equivalence imposes no hypothesis about the first claim being true.",
+      "hypotheses": "The positive and less-than-one hypotheses match the domain specified for (1.7) and Open Problem 6.1(2), so the full real interval of parameters requested by the authors is retained.",
+      "nonvacuity": "The domain includes parameters below, at and above 3/7, for example 1/4, 3/7 and 1/2, with nonzero Gauss denominators at every interior argument.",
+      "quantifiers": "The second conjunct ranges over every real a satisfying 0<a and a<1, then states an equivalence involving every r in Set.Ioo 0 1 for that fixed a.",
+      "scope_and_credit": "Section 6, Conjecture 6.2 on page 22 gives the exact threshold for Open Problem 6.1(2). Theorem 1.3(2) and equation (3.11) establish necessity, while sufficiency is conjectured in the source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c45fe5feea60a22e202d246d76fbb4ecccb0f97d934dbc2b8e488831c3da5450",
+  "repository": "lean4human/L4H-20261210-004026-32BD-QiuMaXiangGaussZeroBalancedConjecture62",
+  "reviewer_operation": "site-review-368Z58CP0mOhGPN9yGRUnU_i9iQz5xDXdNeBgvTnrjU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source was checked against arXiv:2408.15723v1, equations (1.2), (1.6) and (1.7), and both equivalences of Conjecture 6.2 on page 22. The frozen README statement and assumptions preserve the two quantified equivalences and their definitions. The exact Lean clauses preserve the complete mathematical domains, parameter dependence, strict inequality directions, weak threshold comparisons and conjunction. The corresponding two questions in Open Problem 6.1(1) and (2) are thus fully represented. The two later sharp lower-bound requests in part (3) have independent mathematical objectives. The original paper gives the necessary parameter conditions and poses the complete equivalences as a conjecture.",
+  "source_digest": "ee67a12eef90bf65c7bca118a82be74403026fd28c4402dfd2cbc33f3a97b350",
+  "target_id": "proposition"
+}
