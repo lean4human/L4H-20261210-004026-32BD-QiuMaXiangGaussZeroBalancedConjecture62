@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-004026-32BD-QiuMaXiangGaussZeroBalancedConjecture62",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F(a,b;c;r)={}_2F_1(a,b;c;r)$ be the Gauss hypergeometric function. Prove the following two sharp parameter classifications.\n\n1. For every fixed pair of real parameters $a>0$ and $b>0$,\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{\\partial}{\\partial b}\n\\left[\\frac{F(a+1,b+1;a+b+1;r)}{F(a,b;a+b;r)}\\right]<0\n\\right)\n\\iff b\\le\\sqrt{a(a+1)}.\n$$\n\n2. For every real parameter $a$ with $0<a<1$,\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{F(a+1,2-a;2;r)}{F(a,1-a;1;r)}\n>\n\\frac{F(a+1,5/2-a;5/2;r)}{F(a,3/2-a;3/2;r)}\n\\right)\n\\iff a\\ge\\frac37.\n$$",
+          "title": "Qiu–Ma–Xiang Conjecture 6.2 on sharp thresholds for the zero-balanced Gauss hypergeometric quotient",
+          "value": "The two equivalences determine the exact parameter ranges in which the strict Turán-type inequalities (1.6) and (1.7) hold throughout the open argument interval. They include the boundary values $b=\\sqrt{a(a+1)}$ and $a=3/7$."
+        },
+        "zh": {
+          "statement": "设 $F(a,b;c;r)={}_2F_1(a,b;c;r)$ 为 Gauss 超几何函数。证明以下两条精确的参数刻画。\n\n1. 对任意固定的实参数 $a>0$ 和 $b>0$，有\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{\\partial}{\\partial b}\n\\left[\\frac{F(a+1,b+1;a+b+1;r)}{F(a,b;a+b;r)}\\right]<0\n\\right)\n\\iff b\\le\\sqrt{a(a+1)}.\n$$\n\n2. 对任意满足 $0<a<1$ 的实参数 $a$，有\n\n$$\n\\left(\n\\forall r\\in(0,1),\\quad\n\\frac{F(a+1,2-a;2;r)}{F(a,1-a;1;r)}\n>\n\\frac{F(a+1,5/2-a;5/2;r)}{F(a,3/2-a;3/2;r)}\n\\right)\n\\iff a\\ge\\frac37.\n$$",
+          "title": "Qiu–Ma–Xiang 猜想 6.2：零平衡 Gauss 超几何函数商的精确参数阈值",
+          "value": "两条等价关系精确刻画了严格 Turán 型不等式 (1.6) 和 (1.7) 在整个自变量开区间上成立的参数范围，并涵盖临界值 $b=\\sqrt{a(a+1)}$ 与 $a=3/7$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Song-Liang Qiu",
+          "Xiao-Yan Ma",
+          "Xue-Yan Xiang"
+        ],
+        "locator": "§6, p. 22, Conjecture 6.2, both clauses, also answering Open Problem 6.1(1)–(2). The inequalities (1.6) and (1.7) are on p. 2 and F is defined in (1.2) on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Qiu, Ma and Xiang refute the unrestricted Baricz conjecture (Conjecture 1.1, originally Baricz’s Conjecture A) in their paper. Parts (1) and (2) of Theorem 1.3, with the proof in §3, equations (3.6) and (3.11), establish the necessity of the two thresholds. The respective sufficiency statements, including equality at the thresholds, are posed together in Conjecture 6.2.",
+        "revision": "734c2579c3eb3becc2211ec15e3a9b4aa2e4b0b7",
+        "sha256": "ee67a12eef90bf65c7bca118a82be74403026fd28c4402dfd2cbc33f3a97b350"
+      },
+      "state": "preparing",
+      "target_digest": "46480285dfde81546b06b8ed137d7db2866bb36524318bf2367674a87d9056d3"
+    }
+  }
 }
